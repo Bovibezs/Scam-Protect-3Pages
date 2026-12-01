@@ -14,28 +14,73 @@
       line-height: 1.65;
       overflow-x: hidden;
     }
+
+    /* เมนูไอคอนด้านบน -> ชี้เมาส์แล้วเผยข้อความ */
     nav {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid #1e293b;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
-      gap: 18px;
+      gap: 12px;
       flex-wrap: wrap;
+      align-items: center;
     }
-    nav a {
-      color: #cbd5e1;
+    .nav-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 999px;
       text-decoration: none;
-      font-weight: bold;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: color 0.2s, background 0.2s;
+      color: #cbd5e1;
+      background: #111827;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
     }
-    nav a:hover, nav a.active {
+    .nav-pill svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+    .nav-text {
+      max-width: 0;
+      opacity: 0;
+      margin-left: 0;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: bold;
+      transform: translateX(-6px);
+      transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-left 0.32s ease, transform 0.32s ease;
+    }
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
       color: #facc15;
-      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.55);
+      background: #172033;
+      transform: translateY(-1px);
+    }
+    .nav-pill:hover svg,
+    .nav-pill:focus-visible svg {
+      transform: scale(1.08) rotate(-4deg);
+    }
+    .nav-pill:hover .nav-text,
+    .nav-pill:focus-visible .nav-text {
+      max-width: 190px;
+      opacity: 1;
+      margin-left: 8px;
+      transform: translateX(0);
+    }
+    .nav-pill.active {
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.4);
+      background: rgba(250, 204, 21, 0.09);
     }
 
     .page-wrap {
@@ -136,28 +181,60 @@
     }
     .mini-btn:hover { background: #334155; }
 
+    /* ปุ่มไปหน้าถัดไปดีไซน์ใหม่ */
     .next-btn {
-      display: inline-block;
-      margin-top: 28px;
-      background: #facc15;
-      color: #0f172a;
-      padding: 12px 22px;
-      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 30px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #090d16;
       text-decoration: none;
       font-weight: bold;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 15px;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
     }
     .next-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.25);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(250, 204, 21, 0.42);
+      filter: brightness(1.04);
+    }
+    .next-btn .arrow {
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .next-btn:hover .arrow {
+      transform: translateX(5px);
     }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html" class="active">1. กลโกงยอดฮิต</a>
-    <a href="quiz.html">2. ทดสอบจับผิด</a>
-    <a href="protect.html">3. วิธีป้องกัน</a>
+  <nav aria-label="เมนูหลัก">
+    <a href="index.html" class="nav-pill active" aria-label="1. กลโกงยอดฮิต">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 8v4"/><path d="M12 16h.01"/>
+      </svg>
+      <span class="nav-text">1. กลโกงยอดฮิต</span>
+    </a>
+
+    <a href="quiz.html" class="nav-pill" aria-label="2. ทดสอบจับผิด">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <span class="nav-text">2. ทดสอบจับผิด</span>
+    </a>
+
+    <a href="protect.html" class="nav-pill" aria-label="3. วิธีป้องกัน">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+      <span class="nav-text">3. วิธีป้องกัน</span>
+    </a>
   </nav>
 
   <main class="page-wrap">
@@ -235,7 +312,10 @@
       </div>
     </div>
 
-    <a class="next-btn" href="quiz.html">ไปหน้า 2: ทดสอบจับผิด 10 สถานการณ์ →</a>
+    <a class="next-btn" href="quiz.html">
+      <span>ไปหน้า 2: ทดสอบจับผิด 10 สถานการณ์</span>
+      <span class="arrow">→</span>
+    </a>
   </main>
 
   <script>
