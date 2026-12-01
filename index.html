@@ -39,9 +39,9 @@
     }
 
     .page-wrap {
-      max-width: 920px;
+      max-width: 980px;
       margin: 32px auto;
-      padding: 0 20px 48px;
+      padding: 0 20px 56px;
       animation: pageEnter 0.4s ease both;
     }
     @keyframes pageEnter {
@@ -49,11 +49,33 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .stat-box {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
-      margin-top: 22px;
+      margin-top: 24px;
     }
     .card {
       background: #111827;
@@ -77,6 +99,15 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
+    .sample {
+      margin-top: 10px;
+      background: #0f172a;
+      border-left: 3px solid #facc15;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
     .tip {
       display: none;
       margin-top: 12px;
@@ -94,7 +125,7 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     .mini-btn {
-      margin-top: 10px;
+      margin-top: 12px;
       background: #1e293b;
       color: #e2e8f0;
       border: 1px solid #334155;
@@ -110,7 +141,7 @@
       margin-top: 28px;
       background: #facc15;
       color: #0f172a;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: bold;
@@ -131,35 +162,80 @@
 
   <main class="page-wrap">
     <h1>รู้ทันกลโกงออนไลน์</h1>
-    <p>รวมกลโกงที่พบบ่อย กดดูจุดสังเกตในแต่ละการ์ด แล้วไปลองทดสอบจับผิดกันต่อ</p>
+    <p>ทำความรู้จัก 6 รูปแบบการหลอกลวงที่พบบ่อย ตัวอย่างข้อความลวง และจุดสังเกตก่อนตัดสินใจกดลิงก์หรือโอนเงิน</p>
+
+    <div class="summary-strip">
+      <div class="stat-box">
+        <div class="stat-num">6 รูปแบบ</div>
+        <div class="stat-label">กลโกงที่นำมาสรุปในหน้านี้</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10 สถานการณ์</div>
+        <div class="stat-label">แบบทดสอบจำลองในหน้าถัดไป</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1441</div>
+        <div class="stat-label">สายด่วนแจ้งเหตุภัยออนไลน์ (AOC)</div>
+      </div>
+    </div>
 
     <div class="grid">
       <div class="card" id="c1">
         <span class="badge">ลิงก์ปลอม</span>
-        <h3>SMS / แชตแอบอ้างหน่วยงาน</h3>
-        <p>ส่งลิงก์ให้กรอกข้อมูลส่วนตัว ยืนยันสิทธิ์ หรือติดตั้งแอปนอกสโตร์</p>
+        <h3>1. SMS / แชตแอบอ้างหน่วยงาน</h3>
+        <p>ส่งลิงก์อ้างว่าพัสดุมีปัญหา ยืนยันสิทธิ์ หรือค้างชำระ เพื่อหลอกกรอกข้อมูลส่วนตัวหรือรหัสผ่าน</p>
+        <div class="sample">ตัวอย่าง: "พัสดุตกค้าง กรุณาอัปเดตที่อยู่ด่วนที่ bit.ly/xxx"</div>
         <button class="mini-btn" onclick="toggleTip('c1')">ดูจุดสังเกต</button>
-        <div class="tip">จุดสังเกต: ชื่อลิงก์แปลกๆ เร่งเวลา และชวนกดลิงก์จากข้อความโดยตรง</div>
+        <div class="tip">จุดสังเกต: ลิงก์ย่อหรือชื่อโดเมนไม่ตรงหน่วยงานจริง และมักเร่งเวลาให้รีบทำ</div>
       </div>
 
       <div class="card" id="c2">
         <span class="badge">โอนเงิน</span>
-        <h3>ซื้อขายออนไลน์และสลิปปลอม</h3>
-        <p>เร่งโอนมัดจำ อ้างของถูกพิเศษ หรือส่งสลิปปลอมอ้างว่าโอนเงินแล้ว</p>
+        <h3>2. ซื้อขายออนไลน์และสลิปปลอม</h3>
+        <p>หลอกให้โอนมัดจำสินค้าที่ถูกผิดปกติ หรือส่งสลิปโอนเงินปลอมอ้างว่าชำระเงินแล้ว</p>
+        <div class="sample">ตัวอย่าง: "โอนมัดจำก่อนนะ เดี๋ยวคิวเต็ม ส่งสลิปแล้วทักมาเลย"</div>
         <button class="mini-btn" onclick="toggleTip('c2')">ดูจุดสังเกต</button>
-        <div class="tip">จุดสังเกต: ชื่อบัญชีผู้รับไม่ตรงชื่อร้าน และควรเช็กยอดเงินจริงในแอปธนาคารเสมอ</div>
+        <div class="tip">จุดสังเกต: ชื่อบัญชีผู้รับไม่ตรงชื่อร้าน และควรเช็กยอดเงินจริงในแอปธนาคารทุกครั้ง</div>
       </div>
 
       <div class="card" id="c3">
         <span class="badge">ข่มขู่</span>
-        <h3>แอบอ้างเจ้าหน้าที่ / คดีความ</h3>
-        <p>สร้างความตกใจว่าบัญชีพัวพันคดีหรือพัสดุผิดกฎหมาย แล้วให้โอนเงินตรวจสอบ</p>
+        <h3>3. คอลเซ็นเตอร์อ้างเจ้าหน้าที่</h3>
+        <p>โทรมาสร้างความตื่นตระหนกว่าบัญชีพัวพันคดีหรือพัสดุผิดกฎหมาย แล้วให้โอนเงินตรวจสอบ</p>
+        <div class="sample">ตัวอย่าง: "คุณมีชื่อพัวพันคดีฟอกเงิน ต้องโอนเงินเข้าบัญชีตรวจสอบด่วน"</div>
         <button class="mini-btn" onclick="toggleTip('c3')">ดูจุดสังเกต</button>
-        <div class="tip">จุดสังเกต: เจ้าหน้าที่จริงไม่มีการให้โอนเงินส่วนตัวเพื่อตรวจสอบความบริสุทธิ์</div>
+        <div class="tip">จุดสังเกต: เจ้าหน้าที่ตำรวจหรือหน่วยงานรัฐจริงไม่มีการให้โอนเงินส่วนตัวเพื่อตรวจ</div>
+      </div>
+
+      <div class="card" id="c4">
+        <span class="badge">งาน / ลงทุน</span>
+        <h3>4. งานออนไลน์รายได้ดี / ลงทุนเกินจริง</h3>
+        <p>ชวนกดไลก์ แพ็กของ หรือลงทุนที่การันตีผลตอบแทนสูงในเวลาสั้นๆ แล้วให้เติมเงินทำภารกิจ</p>
+        <div class="sample">ตัวอย่าง: "ทำภารกิจง่ายๆ วันละ 500–2,000 บาท แค่เติมเงินเปิดเครดิต"</div>
+        <button class="mini-btn" onclick="toggleTip('c4')">ดูจุดสังเกต</button>
+        <div class="tip">จุดสังเกต: งานที่ต้องจ่ายเงินก่อนหรือให้ผลตอบแทนสูงเกินจริงมีความเสี่ยงสูงมาก</div>
+      </div>
+
+      <div class="card" id="c5">
+        <span class="badge">ยืมเงิน</span>
+        <h3>5. แฮกบัญชีโซเชียลทักยืมเงิน</h3>
+        <p>เจาะระบบบัญชีเพื่อนหรือคนรู้จัก แล้วทักแชตมาขอยืมเงินโดยอ้างเหตุฉุกเฉินและห้ามโทรหา</p>
+        <div class="sample">ตัวอย่าง: "โอนให้หน่อย 2,500 ตอนนี้แอปธนาคารเราเข้าไม่ได้ โทรไม่สะดวกนะ"</div>
+        <button class="mini-btn" onclick="toggleTip('c5')">ดูจุดสังเกต</button>
+        <div class="tip">จุดสังเกต: ควรโทรยืนยันเสียงกับตัวจริงหรือถามคำถามส่วนตัวก่อนโอนเงินเสมอ</div>
+      </div>
+
+      <div class="card" id="c6">
+        <span class="badge">แอปอันตราย</span>
+        <h3>6. หลอกติดตั้งไฟล์ / แอปนอกสโตร์</h3>
+        <p>ชวนดาวน์โหลดไฟล์ติดตั้ง (.apk) หรือแอปที่ขอสิทธิ์เข้าถึงหน้าจอและข้อความ เพื่อดูดเงินในบัญชี</p>
+        <div class="sample">ตัวอย่าง: "โหลดไฟล์นี้เพื่อติดตั้งใบอนุญาต / รับสิทธิพิเศษได้เลย"</div>
+        <button class="mini-btn" onclick="toggleTip('c6')">ดูจุดสังเกต</button>
+        <div class="tip">จุดสังเกต: ไม่ควรติดตั้งแอปจากลิงก์ภายนอก และระวังแอปที่ขอสิทธิ์ Accessibility/ควบคุมเครื่อง</div>
       </div>
     </div>
 
-    <a class="next-btn" href="quiz.html">ไปหน้า 2: ทดสอบจับผิดสถานการณ์ →</a>
+    <a class="next-btn" href="quiz.html">ไปหน้า 2: ทดสอบจับผิด 10 สถานการณ์ →</a>
   </main>
 
   <script>
