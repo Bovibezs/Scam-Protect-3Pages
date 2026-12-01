@@ -41,7 +41,7 @@
     .page-wrap {
       max-width: 820px;
       margin: 32px auto;
-      padding: 0 20px 48px;
+      padding: 0 20px 56px;
       animation: pageEnter 0.4s ease both;
     }
     @keyframes pageEnter {
@@ -53,16 +53,53 @@
       background: #111827;
       border: 1px solid #1f2937;
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
       margin-top: 18px;
+    }
+    .check-status {
+      color: #7dd3fc;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 10px;
     }
     .check-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      padding: 8px 0;
+      padding: 10px 0;
+      border-bottom: 1px solid #1e293b;
       cursor: pointer;
     }
+    .check-item:last-of-type {
+      border-bottom: none;
+    }
+    .check-item input {
+      margin-top: 4px;
+      transform: scale(1.15);
+      accent-color: #22c55e;
+    }
+
+    #congrats-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid #22c55e;
+      color: #bbf7d0;
+      animation: popIn 0.3s ease;
+    }
+    #congrats-box strong {
+      display: block;
+      font-size: 17px;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .hotline {
       font-size: 32px;
       font-weight: bold;
@@ -90,10 +127,34 @@
     <h1>แนวทางป้องกันและแจ้งเหตุ</h1>
 
     <div class="panel">
-      <h3>เช็กลิสต์ก่อนกดลิงก์หรือโอนเงิน</h3>
-      <label class="check-item"><input type="checkbox" /> ไม่กดลิงก์จาก SMS หรือแชตที่ไม่คุ้นเคย และไม่ติดตั้งแอปนอกสโตร์</label>
-      <label class="check-item"><input type="checkbox" /> ตรวจสอบชื่อบัญชีผู้รับเงินและยอดเงินให้ตรงกับความเป็นจริง</label>
-      <label class="check-item"><input type="checkbox" /> ตั้งสติเมื่อถูกเร่งรีบหรือข่มขู่ แล้วตรวจสอบผ่านช่องทางทางการด้วยตนเอง</label>
+      <h3>เช็กลิสต์ป้องกันกลโกงออนไลน์ (5 ข้อ)</h3>
+      <div class="check-status" id="check-status">ติ๊กแล้ว 0 / 5 ข้อ</div>
+
+      <label class="check-item">
+        <input type="checkbox" class="guard-check" onchange="updateChecks()" />
+        <span>1. ไม่กดลิงก์จาก SMS หรือแชตที่ไม่น่าเชื่อถือ และไม่ติดตั้งไฟล์/แอปนอกสโตร์</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" class="guard-check" onchange="updateChecks()" />
+        <span>2. ตรวจสอบชื่อบัญชีผู้รับเงินและยอดเงินจริงในแอปธนาคารก่อนโอนหรือส่งของทุกครั้ง</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" class="guard-check" onchange="updateChecks()" />
+        <span>3. เก็บรหัส OTP และรหัสผ่านเป็นความลับ ไม่บอกหรือส่งต่อให้ผู้อื่น</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" class="guard-check" onchange="updateChecks()" />
+        <span>4. โทรยืนยันตัวตนผ่านช่องทางอื่นเมื่อมีคนทักมายืมเงินหรืออ้างเป็นเจ้าหน้าที่</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" class="guard-check" onchange="updateChecks()" />
+        <span>5. ตั้งสติเมื่อถูกเร่งรีบหรือข่มขู่ และเปิดยืนยันตัวตนสองชั้น (2FA) บนบัญชีสำคัญ</span>
+      </label>
+
+      <div id="congrats-box">
+        <strong>ยินดีด้วย! คุณติ๊กครบทั้ง 5 ข้อแล้ว</strong>
+        <span>เก่งมากครับ คุณได้ทบทวนเกราะป้องกันพื้นฐานครบทุกข้อแล้ว อย่าลืมใช้สติทุกครั้งก่อนคลิกหรือโอนเงิน และแชร์ต่อให้คนรอบข้างรู้ทันมิจฉาชีพด้วยนะ</span>
+      </div>
     </div>
 
     <div class="panel">
@@ -104,5 +165,21 @@
 
     <a class="back-link" href="index.html">← กลับไปหน้า 1: กลโกงยอดฮิต</a>
   </main>
+
+  <script>
+    function updateChecks() {
+      const boxes = Array.from(document.querySelectorAll(".guard-check"));
+      const checkedCount = boxes.filter((b) => b.checked).length;
+      document.getElementById("check-status").textContent =
+        "ติ๊กแล้ว " + checkedCount + " / " + boxes.length + " ข้อ";
+
+      const congrats = document.getElementById("congrats-box");
+      if (checkedCount === boxes.length) {
+        congrats.style.display = "block";
+      } else {
+        congrats.style.display = "none";
+      }
+    }
+  </script>
 </body>
 </html>
