@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>รู้ทันกลโกงออนไลน์ | ทดสอบจับผิด</title>
+  <title>รู้ทันกลโกงออนไลน์ | ทดสอบจับผิด 10 สถานการณ์</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -39,9 +39,9 @@
     }
 
     .page-wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 32px auto;
-      padding: 0 20px 48px;
+      padding: 0 20px 56px;
       animation: pageEnter 0.4s ease both;
     }
     @keyframes pageEnter {
@@ -49,12 +49,32 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
     .box {
       background: #111827;
       border: 1px solid #1f2937;
       border-radius: 14px;
       padding: 22px;
-      margin-top: 18px;
+      margin-top: 14px;
+    }
+    .tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
     .choice {
       display: block;
@@ -70,10 +90,14 @@
       margin-top: 10px;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .choice:hover {
+    .choice:hover:not(:disabled) {
       background: #273549;
       border-color: #38bdf8;
       transform: translateX(3px);
+    }
+    .choice:disabled {
+      opacity: 0.75;
+      cursor: default;
     }
     #feedback {
       margin-top: 16px;
@@ -89,23 +113,52 @@
       from { opacity: 0; transform: translateY(-4px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .next-q-btn {
-      margin-top: 14px;
-      background: #38bdf8;
-      color: #0b1120;
-      border: none;
-      padding: 9px 16px;
+    .ctrl-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .ctrl-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 9px 15px;
       border-radius: 8px;
       font-weight: bold;
       cursor: pointer;
-      display: none;
     }
+    .ctrl-btn:hover:not(:disabled) {
+      background: #334155;
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .primary-btn {
+      background: #38bdf8;
+      color: #0b1120;
+      border: none;
+    }
+    .primary-btn:hover:not(:disabled) {
+      background: #7dd3fc;
+    }
+
+    #summary-box {
+      display: none;
+      margin-top: 18px;
+      background: #0f172a;
+      border: 1px solid #facc15;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
     .next-btn {
       display: inline-block;
       margin-top: 26px;
       background: #facc15;
       color: #0f172a;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: bold;
@@ -125,92 +178,164 @@
   </nav>
 
   <main class="page-wrap">
-    <h1>ทดสอบจับผิดสถานการณ์</h1>
-    <p id="progress">สถานการณ์ที่ 1 / 3</p>
+    <h1>ทดสอบจับผิด 10 สถานการณ์</h1>
+    <div class="top-meta">
+      <span id="progress">สถานการณ์ที่ 1 / 10</span>
+      <span id="score-live">คะแนน: 0 / 10</span>
+    </div>
 
     <div class="box">
+      <span class="tag" id="category-tag">หมวดหมู่</span>
       <p id="scenario-text"></p>
       <div id="choices"></div>
       <div id="feedback"></div>
-      <button id="next-q-btn" class="next-q-btn" onclick="nextQuestion()">ข้อถัดไป →</button>
+
+      <div class="ctrl-row">
+        <button id="prev-q-btn" class="ctrl-btn" type="button" onclick="prevQuestion()">← ข้อก่อนหน้า</button>
+        <button id="next-q-btn" class="ctrl-btn primary-btn" type="button" onclick="nextQuestion()">ข้อถัดไป →</button>
+      </div>
     </div>
 
-    <a class="next-btn" href="protect.html">ไปหน้า 3: วิธีป้องกันและช่องทางแจ้งเหตุ →</a>
+    <div id="summary-box">
+      <h3>สรุปผลครบทั้ง 10 สถานการณ์</h3>
+      <p id="summary-text"></p>
+      <button class="ctrl-btn primary-btn" type="button" onclick="resetQuiz()">ทำแบบทดสอบใหม่อีกครั้ง</button>
+    </div>
+
+    <a class="next-btn" href="protect.html">ไปหน้า 3: เช็กลิสต์ป้องกันและช่องทางแจ้งเหตุ →</a>
   </main>
 
   <script>
     const questions = [
       {
-        text: "SMS แจ้งว่าพัสดุตกค้าง ให้กดลิงก์สั้นยืนยันที่อยู่และจ่ายเงิน 15 บาทภายใน 10 นาที ควรทำอย่างไร?",
-        choices: [
-          {
-            label: "กดลิงก์กรอกข้อมูลทันที กลัวพัสดุถูกตีกลับ",
-            note: "ระวังครับ ลิงก์สั้นและข้อความเร่งเวลาเป็นกลลวงฟิชชิงขโมยข้อมูลหรือเงิน"
-          },
-          {
-            label: "ไม่กดลิงก์ แล้วเช็กเลขพัสดุผ่านแอปหรือเว็บทางการด้วยตนเอง",
-            note: "ถูกต้องครับ ตรวจสอบผ่านช่องทางทางการโดยตรงปลอดภัยที่สุด"
-          }
-        ]
+        tag: "ลิงก์ SMS ปลอม",
+        text: "1. ได้รับ SMS แจ้งว่าพัสดุตกค้าง ให้กดลิงก์สั้นยืนยันที่อยู่และจ่าย 15 บาทภายใน 10 นาที ควรทำอย่างไร?",
+        correctIndex: 1,
+        note: "ถูกต้อง! ลิงก์สั้นและการเร่งเวลาเป็นจุดสังเกตหลักของ SMS ฟิชชิง ควรเช็กผ่านแอปหรือเว็บทางการเอง"
       },
       {
-        text: "ทักซื้อของออนไลน์แล้วผู้ขายเร่งให้โอนมัดจำทันที โดยให้โอนเข้าบัญชีบุคคลที่ไม่ตรงกับชื่อร้าน",
-        choices: [
-          {
-            label: "รีบโอนก่อนของหมด เดี๋ยวค่อยทักถามทีหลัง",
-            note: "เสี่ยงสูงครับ การเร่งโอนและบัญชีผู้รับชื่อไม่ตรงร้านเป็นสัญญาณเตือนสำคัญ"
-          },
-          {
-            label: "ชะลอการโอน และตรวจสอบชื่อบัญชีกับประวัติผู้ขายให้มั่นใจก่อน",
-            note: "ถูกต้องครับ ตั้งสติก่อนโอนเงินทุกครั้งช่วยลดโอกาสโดนโกงได้มาก"
-          }
-        ]
+        tag: "ซื้อขายออนไลน์",
+        text: "2. จะซื้อสินค้ามือสองราคาถูกกว่าตลาดมาก ผู้ขายเร่งให้โอนมัดจำเข้าบัญชีบุคคลที่ชื่อไม่ตรงกับร้าน",
+        correctIndex: 1,
+        note: "ถูกต้อง! ชื่อบัญชีผู้รับไม่ตรงร้านและการเร่งโอนเงินเป็นความเสี่ยงสูง ควรตรวจสอบประวัติและชะลอการโอน"
       },
       {
-        text: "มีคนโทรมาอ้างเป็นเจ้าหน้าที่รัฐ บอกว่าคุณพัวพันคดีและต้องโอนเงินมาให้ตรวจสอบ",
-        choices: [
-          {
-            label: "วางสายทันที แล้วโทรเช็กหน่วยงานจริงหรือสายด่วน 1441",
-            note: "ถูกต้องครับ เจ้าหน้าที่จริงไม่มีการให้โอนเงินเพื่อตรวจสอบคดี"
-          },
-          {
-            label: "ทำตามที่บอกทุกอย่างเพราะกลัวมีความผิด",
-            note: "อันตรายครับ มิจฉาชีพมักใช้ความกลัวบีบให้โอนเงินหรือติดตั้งแอปอันตราย"
-          }
-        ]
+        tag: "คอลเซ็นเตอร์",
+        text: "3. มีสายโทรมาอ้างเป็นเจ้าหน้าที่รัฐ แจ้งว่าคุณพัวพันคดีและต้องโอนเงินมาให้ตรวจสอบความบริสุทธิ์",
+        correctIndex: 0,
+        note: "ถูกต้อง! เจ้าหน้าที่รัฐไม่มีการให้โอนเงินส่วนตัวเพื่อตรวจสอบคดี ให้วางสายแล้วติดต่อหน่วยงานจริงหรือ 1441"
+      },
+      {
+        tag: "งานออนไลน์",
+        text: "4. เจอโพสต์รับสมัครงานกดไลก์/แพ็กของรายได้ดี แต่แจ้งว่าต้องโอนเงินสำรองเข้าสู่ระบบก่อนจึงจะถอนเงินได้",
+        correctIndex: 1,
+        note: "ถูกต้อง! งานออนไลน์ที่ให้ผู้สมัครจ่ายเงินหรือเติมเงินก่อนมักเป็นกลโกงหลอกทำภารกิจ"
+      },
+      {
+        tag: "ยืมเงินทางแชต",
+        text: "5. เพื่อนทักแชตมาขอยืมเงิน 3,000 บาท บอกว่าแอปธนาคารเข้าไม่ได้และไม่สะดวกคุยสาย",
+        correctIndex: 1,
+        note: "ถูกต้อง! บัญชีอาจถูกแฮก ควรโทรยืนยันเสียงกับเพื่อนผ่านเบอร์หรือช่องทางอื่นก่อนโอนเงินเสมอ"
+      },
+      {
+        tag: "สลิปโอนเงิน",
+        text: "6. ลูกค้าส่งรูปสลิปโอนเงินมาในแชต แต่ยอดเงินยังไม่เข้าแอปธนาคารของคุณ คุณควรทำอย่างไร?",
+        correctIndex: 0,
+        note: "ถูกต้อง! สลิปสามารถปลอมแปลงได้ ควรตรวจสอบยอดเงินจริงในแอปธนาคารของตนเองก่อนส่งของทุกครั้ง"
+      },
+      {
+        tag: "ติดตั้งแอปนอกสโตร์",
+        text: "7. มีข้อความชวนกดดาวน์โหลดไฟล์ติดตั้งแอป (.apk) นอก App Store / Google Play เพื่อรับสิทธิพิเศษ",
+        correctIndex: 1,
+        note: "ถูกต้อง! ไฟล์ติดตั้งจากแหล่งไม่น่าเชื่อถืออาจเป็นมัลแวร์ดูดข้อมูลหรือควบคุมเครื่อง"
+      },
+      {
+        tag: "หลอกลงทุน",
+        text: "8. คนรู้จักชวนลงกลุ่มลงทุนที่อ้างว่ามีโค้ชพาเทรด การันตีกำไรแน่นอนทุกวันไม่ขาดทุน",
+        correctIndex: 1,
+        note: "ถูกต้อง! การลงทุนที่การันตีผลตอบแทนสูงแบบไม่มีความเสี่ยงเป็นสัญญาณเตือนอันตราย"
+      },
+      {
+        tag: "รหัส OTP / ข้อมูลส่วนตัว",
+        text: "9. มีคนทักมาขอรหัส OTP 6 หลักทางข้อความ โดยอ้างว่าจะช่วยแก้ปัญหาบัญชีให้",
+        correctIndex: 0,
+        note: "ถูกต้อง! รหัส OTP คือรหัสยืนยันตัวตนสำคัญ ห้ามบอกหรือส่งต่อให้ผู้อื่นเด็ดขาด"
+      },
+      {
+        tag: "ลิงก์เว็บปลอม",
+        text: "10. เปิดเจอหน้าเว็บที่หน้าตาเหมือนเว็บธนาคาร/บริการยอดนิยม แต่ตัวสะกดบนแถบ URL แปลกไปเล็กน้อย",
+        correctIndex: 1,
+        note: "ถูกต้อง! มิจฉาชีพมักใช้ชื่อเว็บคล้ายของจริงเพื่อหลอกให้กรอกรหัสผ่าน ควรตรวจ URL และเข้าผ่านบุ๊กมาร์กหรือแอปทางการ"
       }
     ];
 
+    const choiceLabels = [
+      ["กดลิงก์หรือทำตามคำขอทันทีเพื่อไม่ให้เสียสิทธิ์", "ไม่ทำตามคำขอ และตรวจสอบผ่านช่องทางทางการด้วยตนเอง"],
+      ["รีบโอนเงินทันทีเพราะกลัวเสียโอกาส", "ชะลอการโอน และตรวจสอบชื่อบัญชีกับข้อมูลให้แน่ใจก่อน"],
+      ["วางสายทันที แล้วโทรเช็กหน่วยงานจริงหรือสายด่วน 1441", "โอนเงินตามที่สายนั้นบอกเพราะกลัวมีความผิด"],
+      ["เติมเงินเข้าสู่ระบบก่อนเพื่อเริ่มรับรายได้", "ปฏิเสธและหลีกเลี่ยง เพราะงานจริงไม่ต้องโอนเงินก่อน"],
+      ["โอนให้ทันทีเพราะเห็นว่าเป็นชื่อและรูปเพื่อน", "โทรยืนยันกับตัวจริงหรือถามคำถามส่วนตัวก่อนโอนเงิน"],
+      ["เช็กยอดเงินจริงในแอปธนาคารของตนเองก่อนเสมอ", "เชื่อรูปสลิปที่ส่งมาแล้วรีบจัดส่งสินค้าทันที"],
+      ["กดโหลดและติดตั้งไฟล์เพื่อดูรายละเอียด", "ไม่ติดตั้งไฟล์จากลิงก์แปลกปลอม และใช้เฉพาะสโตร์ทางการ"],
+      ["รีบโอนเงินเข้าร่วมเพราะเห็นคนแคปกำไรมาโชว์", "ระวังและไม่หลงเชื่อคำการันตีผลตอบแทนสูงเกินจริง"],
+      ["ห้ามส่งรหัส OTP ให้ใครเด็ดขาด และบล็อกผู้ติดต่อ", "ส่งรหัส OTP ให้ไปเพราะอีกฝ่ายอ้างว่ามาช่วยดูแลบัญชี"],
+      ["กรอกรหัสเข้าใช้งานตามปกติเพราะหน้าตาเว็บเหมือนกัน", "ปิดหน้านั้นทันที และเข้าใช้งานผ่านแอปหรือเว็บทางการ"]
+    ];
+
     let idx = 0;
+    let answered = Array(questions.length).fill(null);
 
     function renderQuestion() {
       const q = questions[idx];
       document.getElementById("progress").textContent = "สถานการณ์ที่ " + (idx + 1) + " / " + questions.length;
+      document.getElementById("category-tag").textContent = q.tag;
       document.getElementById("scenario-text").textContent = q.text;
 
-      const fb = document.getElementById("feedback");
-      const nextBtn = document.getElementById("next-q-btn");
-      fb.style.display = "none";
-      fb.textContent = "";
-      nextBtn.style.display = "none";
+      const score = answered.filter((a) => a && a.isCorrect).length;
+      document.getElementById("score-live").textContent = "คะแนน: " + score + " / " + questions.length;
 
       const choicesDiv = document.getElementById("choices");
       choicesDiv.innerHTML = "";
 
-      q.choices.forEach((item) => {
+      const currentAns = answered[idx];
+      choiceLabels[idx].forEach((label, cIdx) => {
         const btn = document.createElement("button");
         btn.className = "choice";
         btn.type = "button";
-        btn.textContent = item.label;
+        btn.textContent = label;
+        btn.disabled = currentAns !== null;
         btn.addEventListener("click", () => {
-          fb.textContent = item.note;
-          fb.style.display = "block";
-          if (idx < questions.length - 1) {
-            nextBtn.style.display = "inline-block";
-          }
+          answered[idx] = {
+            selected: cIdx,
+            isCorrect: cIdx === q.correctIndex
+          };
+          renderQuestion();
         });
         choicesDiv.appendChild(btn);
       });
+
+      const fb = document.getElementById("feedback");
+      if (currentAns !== null) {
+        fb.style.display = "block";
+        fb.textContent = (currentAns.isCorrect ? "ตอบถูก! " : "ยังไม่ตรงจุด — ") + q.note;
+      } else {
+        fb.style.display = "none";
+        fb.textContent = "";
+      }
+
+      document.getElementById("prev-q-btn").disabled = idx === 0;
+      document.getElementById("next-q-btn").disabled = idx === questions.length - 1;
+
+      const allDone = answered.every((a) => a !== null);
+      const summaryBox = document.getElementById("summary-box");
+      if (allDone) {
+        const finalScore = answered.filter((a) => a.isCorrect).length;
+        summaryBox.style.display = "block";
+        document.getElementById("summary-text").textContent =
+          "คุณทำครบทั้ง 10 สถานการณ์แล้ว ได้คะแนน " + finalScore + " / 10 คะแนน — สามารถกดไปหน้า 3 เพื่อเช็กแนวทางป้องกันเพิ่มเติมได้เลย";
+      } else {
+        summaryBox.style.display = "none";
+      }
     }
 
     function nextQuestion() {
@@ -218,6 +343,19 @@
         idx += 1;
         renderQuestion();
       }
+    }
+
+    function prevQuestion() {
+      if (idx > 0) {
+        idx -= 1;
+        renderQuestion();
+      }
+    }
+
+    function resetQuiz() {
+      idx = 0;
+      answered = Array(questions.length).fill(null);
+      renderQuestion();
     }
 
     renderQuestion();
