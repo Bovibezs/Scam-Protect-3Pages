@@ -9,10 +9,11 @@
     body {
       font-family: sans-serif;
       margin: 0;
-      background: #0b1120;
+      background: radial-gradient(circle at top, #13203b 0%, #0b1120 55%, #070b14 100%);
       color: #f8fafc;
       line-height: 1.65;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     nav {
@@ -85,7 +86,7 @@
     .page-wrap {
       max-width: 780px;
       margin: 32px auto;
-      padding: 0 20px 56px;
+      padding: 0 20px 60px;
       animation: pageEnter 0.4s ease both;
     }
     @keyframes pageEnter {
@@ -104,11 +105,12 @@
     }
 
     .box {
-      background: #111827;
+      background: rgba(17, 24, 39, 0.9);
       border: 1px solid #1f2937;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 22px;
       margin-top: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
     .tag {
       display: inline-block;
@@ -140,7 +142,7 @@
       transform: translateX(3px);
     }
     .choice:disabled {
-      opacity: 0.75;
+      opacity: 0.78;
       cursor: default;
     }
     #feedback {
@@ -168,34 +170,136 @@
       color: #f8fafc;
       border: 1px solid #334155;
       padding: 9px 15px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-weight: bold;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .ctrl-btn:hover:not(:disabled) {
       background: #334155;
+      transform: translateY(-1px);
     }
     .ctrl-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
     }
     .primary-btn {
-      background: #38bdf8;
-      color: #0b1120;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #07111e;
       border: none;
     }
     .primary-btn:hover:not(:disabled) {
-      background: #7dd3fc;
+      filter: brightness(1.08);
     }
 
+    /* กล่องสรุปผลแบบตกแต่งใหม่ */
     #summary-box {
       display: none;
-      margin-top: 18px;
-      background: #0f172a;
-      border: 1px solid #facc15;
-      border-radius: 14px;
-      padding: 18px 20px;
+      margin-top: 22px;
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.96));
+      border: 1.5px solid #facc15;
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+      animation: summaryPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    @keyframes summaryPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .summary-head h3 {
+      margin: 0;
+      font-size: 19px;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+    }
+    .score-big {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .bar-track {
+      margin-top: 12px;
+      height: 10px;
+      width: 100%;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #summary-text {
+      margin: 12px 0 0;
+      color: #e2e8f0;
+    }
+
+    /* ธีมตามระดับคะแนน */
+    #summary-box.tier-low {
+      border-color: rgba(248, 113, 113, 0.75);
+      box-shadow: 0 12px 28px rgba(239, 68, 68, 0.16);
+    }
+    .tier-low .rank-badge {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+    }
+    .tier-low .score-big { color: #f87171; }
+    .tier-low .bar-fill { background: linear-gradient(90deg, #ef4444, #f97316); }
+
+    #summary-box.tier-mid {
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.14);
+    }
+    .tier-mid .rank-badge {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .tier-mid .score-big { color: #38bdf8; }
+    .tier-mid .bar-fill { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+
+    #summary-box.tier-good {
+      border-color: rgba(74, 222, 128, 0.75);
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.16);
+    }
+    .tier-good .rank-badge {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.5);
+    }
+    .tier-good .score-big { color: #4ade80; }
+    .tier-good .bar-fill { background: linear-gradient(90deg, #22c55e, #38bdf8); }
+
+    #summary-box.tier-max {
+      border-color: #facc15;
+      box-shadow: 0 14px 34px rgba(250, 204, 21, 0.24);
+    }
+    .tier-max .rank-badge {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.28), rgba(34, 197, 94, 0.22));
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.7);
+    }
+    .tier-max .score-big { color: #facc15; }
+    .tier-max .bar-fill { background: linear-gradient(90deg, #facc15, #4ade80); }
 
     .next-btn {
       display: inline-flex;
@@ -272,9 +376,18 @@
     </div>
 
     <div id="summary-box">
-      <h3>สรุปผลครบทั้ง 10 สถานการณ์</h3>
+      <div class="summary-head">
+        <h3>สรุปผลครบทั้ง 10 สถานการณ์</h3>
+        <span class="rank-badge" id="rank-badge">ระดับผลลัพธ์</span>
+      </div>
+      <div class="score-big" id="score-big">0 / 10 คะแนน</div>
+      <div class="bar-track">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
       <p id="summary-text"></p>
-      <button class="ctrl-btn primary-btn" type="button" onclick="resetQuiz()">ทำแบบทดสอบใหม่อีกครั้ง</button>
+      <div class="ctrl-row">
+        <button class="ctrl-btn primary-btn" type="button" onclick="resetQuiz()">ทำแบบทดสอบใหม่อีกครั้ง</button>
+      </div>
     </div>
 
     <a class="next-btn" href="protect.html">
@@ -363,6 +476,35 @@
     let idx = 0;
     let answered = Array(questions.length).fill(null);
 
+    function evaluateScore(score, total) {
+      if (score === total) {
+        return {
+          tierClass: "tier-max",
+          badgeText: "โครตดี",
+          desc: "แม่นยำครบทุกข้อ! คุณรู้เท่าทันกลโกงออนไลน์ดีเยี่ยม พร้อมรับมือและช่วยเตือนคนรอบข้างได้สบาย"
+        };
+      }
+      if (score > 7) {
+        return {
+          tierClass: "tier-good",
+          badgeText: "เกณฑ์ดี",
+          desc: "ทำได้ดีมาก! คุณจับจุดสังเกตกลโกงได้หลายสถานการณ์ ลองทบทวนข้อที่ยังพลาดอีกนิดเพื่อเก็บให้ครบ"
+        };
+      }
+      if (score < 5) {
+        return {
+          tierClass: "tier-low",
+          badgeText: "ควรศึกษาเพิ่ม",
+          desc: "ควรศึกษาเพิ่ม แนะนำให้กลับไปอ่านจุดสังเกตในหน้า 1 และเช็กลิสต์ป้องกันในหน้า 3 เพื่อเพิ่มเกราะป้องกันก่อนใช้งานออนไลน์"
+        };
+      }
+      return {
+        tierClass: "tier-mid",
+        badgeText: "พอใช้ได้",
+        desc: "พื้นฐานพอใช้ได้ แต่ยังมีบางจุดที่เสี่ยงถูกหลอก ลองทบทวนกลโกงในหน้า 1 และไปเช็กแนวทางป้องกันในหน้า 3 ต่อได้เลย"
+      };
+    }
+
     function renderQuestion() {
       const q = questions[idx];
       document.getElementById("progress").textContent = "สถานการณ์ที่ " + (idx + 1) + " / " + questions.length;
@@ -408,11 +550,20 @@
       const summaryBox = document.getElementById("summary-box");
       if (allDone) {
         const finalScore = answered.filter((a) => a.isCorrect).length;
+        const evalRes = evaluateScore(finalScore, questions.length);
+
+        summaryBox.className = evalRes.tierClass;
         summaryBox.style.display = "block";
-        document.getElementById("summary-text").textContent =
-          "คุณทำครบทั้ง 10 สถานการณ์แล้ว ได้คะแนน " + finalScore + " / 10 คะแนน — สามารถกดไปหน้า 3 เพื่อเช็กแนวทางป้องกันเพิ่มเติมได้เลย";
+        document.getElementById("rank-badge").textContent = evalRes.badgeText;
+        document.getElementById("score-big").textContent = finalScore + " / " + questions.length + " คะแนน (" + (finalScore * 10) + "%)";
+        document.getElementById("summary-text").textContent = evalRes.desc;
+
+        requestAnimationFrame(() => {
+          document.getElementById("bar-fill").style.width = (finalScore / questions.length) * 100 + "%";
+        });
       } else {
         summaryBox.style.display = "none";
+        document.getElementById("bar-fill").style.width = "0%";
       }
     }
 
