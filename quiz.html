@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รู้ทันกลโกงออนไลน์ | ทดสอบจับผิด</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    nav { background: #1e293b; padding: 14px 24px; display: flex; gap: 16px; }
+    nav a { color: #e2e8f0; text-decoration: none; font-weight: bold; }
+    nav a:hover { color: #facc15; }
+    .container { max-width: 720px; margin: 32px auto; padding: 0 20px; }
+    .box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-top: 16px; }
+    button { background: #38bdf8; color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-right: 10px; margin-top: 10px; }
+    .warn { background: #f97316; color: #fff; }
+    #result { margin-top: 16px; font-weight: bold; color: #fde047; }
+    .next { display: inline-block; margin-top: 20px; color: #facc15; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">1. กลโกงยอดฮิต</a>
+    <a href="quiz.html">2. ทดสอบจับผิด</a>
+    <a href="protect.html">3. วิธีป้องกัน</a>
+  </nav>
+
+  <div class="container">
+    <h1>ทดสอบจับผิดสถานการณ์</h1>
+    <p>ลองกดประเมินข้อความด้านล่างว่าควรรับมืออย่างไร</p>
+
+    <div class="box">
+      <p><strong>ข้อความที่ได้รับ:</strong> "พัสดุตกค้าง กรุณายืนยันที่อยู่และชำระค่าดำเนินการ 15 บาทที่ bit.ly/parcel-th99 ภายใน 10 นาที"</p>
+      <button onclick="checkAnswer(false)">กดลิงก์กรอกข้อมูลทันที</button>
+      <button class="warn" onclick="checkAnswer(true)">ไม่กดลิงก์ และเช็กกับเว็บทางการ</button>
+      <div id="result"></div>
+    </div>
+
+    <a class="next" href="protect.html">ไปหน้า 3: วิธีป้องกันและช่องทางแจ้งเหตุ →</a>
+  </div>
+
+  <script>
+    function checkAnswer(isSafe) {
+      const el = document.getElementById("result");
+      if (isSafe) {
+        el.textContent = "ถูกต้องครับ ลิงก์ย่อและข้อความเร่งเวลาเป็นสัญญาณเตือนภัยไซเบอร์ที่พบบ่อย";
+      } else {
+        el.textContent = "ระวังครับ การกดลิงก์แปลกปลอมอาจนำไปสู่เว็บฟิชชิงขโมยข้อมูลหรือติดตั้งแอปอันตราย";
+      }
+    }
+  </script>
+</body>
+</html>
